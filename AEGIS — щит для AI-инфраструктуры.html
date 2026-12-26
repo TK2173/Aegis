@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AEGIS — щит для AI-инфраструктуры</title>
+<meta name="claude:search" content="Лендинг AEGIS, концепт премиальной киберзащиты AI-инфраструктуры. Тёмный дизайн с интерактивным щитом на Canvas, симулятором ядра, вкладками архитектуры и тарифами.">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#050507;--s:#0b0c10;--t:#e2e8f0;--m:#8b93a5;--c:#00f0ff;--u:#3b82f6;--l:#e2e8f017;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 80px)}
+body{background:var(--bg);color:var(--t);font:400 16px/1.55 "Inter Tight",system-ui,sans-serif;overflow-x:hidden}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.07;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:inherit;text-decoration:none}
+.mono,small{font:400 12px "JetBrains Mono",monospace;color:var(--m)}
+nav{position:fixed;top:0;margin-top:calc(env(safe-area-inset-top,0px) + 12px);left:50%;transform:translateX(-50%);z-index:20;width:min(880px,94%);display:flex;justify-content:space-between;align-items:center;padding:8px 8px 8px 18px;border-radius:99px;background:#0b0c1099;backdrop-filter:blur(18px);border:1px solid var(--l)}
+.logo{display:flex;gap:10px;align-items:center;font-weight:800;letter-spacing:.14em}
+.links{display:flex;gap:26px;font-size:14px;color:var(--m)}
+.btn{display:inline-block;position:relative;overflow:hidden;border:0;border-radius:99px;padding:15px 28px;font:500 15px "Inter Tight",sans-serif;cursor:pointer;background:linear-gradient(110deg,#e2e8f0 35%,#fff 45%,var(--c) 52%,#e2e8f0 65%) 0/250% 100%;color:#050507;animation:sh 5s linear infinite;transition:translate .25s,scale .1s}
+.btn:active{scale:.96}
+.ghost{background:none;animation:none;color:var(--t);border:1px solid var(--l)}
+@keyframes sh{to{background-position:-250% 0}}
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+.ring{position:relative}
+.ring:before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--a),transparent 60%,var(--c),var(--u),transparent);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:rot 4s linear infinite;pointer-events:none}
+@keyframes rot{to{--a:360deg}}
+header{min-height:100vh;min-height:100svh;position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding:100px max(5%,calc((100% - 1150px)/2)) 56px}
+#hero{position:absolute;inset:0;width:100%;height:100%}
+header>*:not(canvas){position:relative;align-self:flex-start}
+h1,h2,.big{font-weight:800;letter-spacing:-.04em;line-height:.98;background:linear-gradient(170deg,#fff 25%,#7d879c 55%,#e2e8f0 80%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.08em}
+h1{font-size:clamp(46px,9.5vw,132px);margin:18px 0}
+h2{font-size:clamp(34px,5.5vw,68px);margin-bottom:32px}
+h3{font-size:21px;letter-spacing:-.02em;margin-bottom:6px}
+p{color:var(--m);max-width:52ch}
+.status{font:12px "JetBrains Mono",monospace;border:1px solid var(--l);border-radius:99px;padding:7px 14px;background:#050507aa}
+.status i{display:inline-block;width:7px;height:7px;border-radius:9px;background:var(--c);box-shadow:0 0 12px var(--c);margin-right:8px;animation:pl 1.6s infinite}
+@keyframes pl{50%{opacity:.3}}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+section{max-width:1150px;margin:auto;padding:90px 5% 0}
+.marquee{overflow:hidden;border-block:1px solid var(--l);padding:18px 0;white-space:nowrap}
+.marquee div{display:inline-block;animation:mq 30s linear infinite}
+.marquee span{margin:0 28px}
+@keyframes mq{to{transform:translateX(-50%)}}
+.card{position:relative;background:linear-gradient(160deg,#10121a,#08090c);border:1px solid var(--l);border-radius:22px;padding:24px;--x:-500px;--y:-500px}
+.card:after,.card>.g{content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;background:radial-gradient(360px at var(--x) var(--y),#00f0ff14,transparent 70%)}
+.card>.g{padding:1px;background:radial-gradient(260px at var(--x) var(--y),var(--c),transparent 70%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.bento .card{grid-column:span 2}
+.bento .w{grid-column:span 4}
+.bento .h{grid-column:span 3}
+.card svg.il{display:block;width:100%;height:130px;margin-bottom:16px;fill:none;stroke:var(--c);stroke-width:1.2}
+.dash{stroke-dasharray:6 8;animation:da 1.5s linear infinite}
+@keyframes da{to{stroke-dashoffset:-28}}
+.spin{transform-origin:150px 65px;animation:sp 4s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:60px}
+.big{font-size:clamp(34px,7vw,84px)}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:18px}
+.tabs button{flex:none;background:none;border:1px solid var(--l);color:var(--m);border-radius:99px;padding:10px 18px;font:500 14px "Inter Tight",sans-serif;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--t);color:var(--bg)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--c);outline-offset:3px}
+.two{display:grid;grid-template-columns:2fr 1fr;gap:20px}
+.two>*{min-width:0}
+#graph{width:100%;height:230px}
+.kv{display:flex;justify-content:space-between;border-bottom:1px solid var(--l);padding:11px 0}
+.kv b{font:500 14px "JetBrains Mono",monospace}
+#log{height:104px;overflow:hidden;margin-top:12px;white-space:nowrap}
+.flow{display:flex;align-items:center;margin:8px 0 22px}
+.flow span{flex:none;border:1px solid var(--l);border-radius:14px;padding:14px 12px;font-size:13px;transition:.4s}
+.flow span.on{border-color:var(--c);box-shadow:0 0 30px #00f0ff40}
+.flow i{flex:1;height:2px;background:repeating-linear-gradient(90deg,var(--c) 0 6px,transparent 6px 16px);animation:fl .7s linear infinite}
+@keyframes fl{to{background-position:16px 0}}
+.price{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+.price .big{font-size:42px;margin:16px 0}
+.price ul{list-style:none;margin:0 0 22px;line-height:2;color:var(--m)}
+.price li:before{content:"◆ ";color:var(--c);font-size:9px}
+.price .ring{box-shadow:0 20px 80px #3b82f633}
+.cta{text-align:center;padding-block:140px 90px}
+.cta p{margin:auto}.cta .row{justify-content:center}
+footer{border-top:1px solid var(--l);text-align:center;padding:24px 2% 30px;overflow:hidden}
+footer .big{font-size:26vw;line-height:.85}
+.rv{opacity:0;translate:0 28px;transition:opacity .8s,translate .8s}
+.rv.in{opacity:1;translate:none}
+@media(max-width:780px){.links{display:none}nav .btn{padding:10px 18px}.bento,.price,.two{grid-template-columns:1fr}.bento .card{grid-column:auto}header{justify-content:flex-end}.stats{gap:8px}.stats .card{padding:14px}.flow span{padding:10px 6px;font-size:11px}header .btn{padding:14px 22px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav>
+<a class="logo" href="#top"><svg width="26" height="28" viewBox="0 0 26 28" fill="none" stroke="#e2e8f0" stroke-width="1.6"><path d="M13 1 25 6v9c-1 6-6 10-12 12C7 25 2 21 1 15V6Z"/><path d="m7 19 6-12 6 12m-9-4h6" stroke="#00f0ff"/></svg>AEGIS</a>
+<div class="links"><a href="#tech">Технологии</a><a href="#core">Ядро</a><a href="#arch">Архитектура</a><a href="#plans">Доступ</a></div>
+<a class="btn ghost ring" href="#access">Доступ</a>
+</nav>
+<header id="top">
+<canvas id="hero" aria-hidden="true"></canvas>
+<div class="status"><i></i>SYSTEM OPERATIONAL // v4.2</div>
+<h1>Атака гаснет<br>на подлёте</h1>
+<p>AEGIS защищает AI-инфраструктуру: модели, данные и API. Обнаруживает вторжение и изолирует его раньше, чем оно станет инцидентом.</p>
+<div class="row"><a class="btn mag" href="#core">Запустить ядро</a><a class="btn ghost mag" href="#arch">Как это работает</a></div>
+</header>
+<div class="marquee mono" aria-label="Технологический стек"><div id="mq"><span>KUBERNETES</span><span>eBPF</span><span>WIREGUARD</span><span>ML-KEM</span><span>RUST</span><span>ZERO TRUST</span><span>OPENTELEMETRY</span><span>TERRAFORM</span></div></div>
+
+<section id="tech">
+<h2>Шесть слоёв обороны</h2>
+<div class="bento">
+<article class="card w rv"><svg class="il" viewBox="0 0 300 130" aria-hidden="true"><circle cx="150" cy="65" r="60" opacity=".3"/><circle cx="150" cy="65" r="40" opacity=".4"/><circle cx="150" cy="65" r="20" opacity=".5"/><path class="spin" d="M150 65V5a60 60 0 0 1 45 20Z" fill="#00f0ff33"/><circle cx="182" cy="40" r="3" fill="#f59e0b"/></svg><h3>Радар угроз</h3><p>Непрерывно следит за периметром и замечает аномалии в поведении, а не только известные сигнатуры.</p></article>
+<article class="card rv"><svg class="il" viewBox="0 0 300 130" aria-hidden="true"><g id="matrix" stroke="none" fill="#00f0ff" font-family="monospace" font-size="15"></g></svg><h3>Постквантовое шифрование</h3><p>Обмен ключами по ML-KEM, стандарту NIST.</p></article>
+<article class="card rv"><svg class="il" viewBox="0 0 300 130" aria-hidden="true"><path class="dash" d="M0 90 30 82 60 88 90 70 120 80 150 40 180 76 210 72 240 84 270 66 300 74"/></svg><h3>Задержка 0,4 мс</h3><p>Проверка в ядре ОС, без лишних прокси.</p></article>
+<article class="card rv"><svg class="il" viewBox="0 0 300 130" aria-hidden="true"><path d="M150 10 205 35V75Q190 108 150 122 110 108 95 75V35Z"/><path class="dash" d="m125 66 18 18 34-36"/></svg><h3>Нулевое доверие</h3><p>Каждый запрос подтверждает право на доступ.</p></article>
+<article class="card rv"><svg class="il" viewBox="0 0 300 130" aria-hidden="true"><path class="dash" d="M40 65H110M190 65H260"/><rect x="115" y="30" width="70" height="70" rx="12"/><circle cx="150" cy="65" r="14" stroke="#f59e0b"/></svg><h3>Карантин</h3><p>Заражённый узел отсекается автоматически.</p></article>
+<article class="card h rv" style="grid-column:1/-1"><h3>Защита моделей</h3><p>Фильтрует промпт-инъекции, блокирует утечку весов и чувствительных данных в ответах.</p><svg class="il" style="height:60px;margin:16px 0 0" viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true"><path class="dash" d="M0 10C100 10 100 30 150 30S200 50 300 50M0 30H300M0 50C100 50 100 30 150 30S200 10 300 10"/></svg></article>
+</div>
+<div class="stats">
+<div class="card"><div class="big" data-n="99.99" data-d="2">0</div><small>% аптайм</small></div>
+<div class="card"><div class="big" data-n="0.4" data-d="1">0</div><small>мс задержка</small></div>
+<div class="card"><div class="big" data-n="38">0</div><small>регионов</small></div>
+</div>
+</section>
+
+<section id="core">
+<h2>Живое ядро Aegis</h2>
+<div class="tabs" id="modes"><button aria-pressed="true">Наблюдение</button><button aria-pressed="false">Атака</button><button aria-pressed="false">Крепость</button></div>
+<div class="card two">
+<div><small>Нагрузка и отражённые пакеты, симуляция</small><canvas id="graph"></canvas><div id="log" class="mono" aria-live="off"></div></div>
+<div><h3 id="state"></h3><p id="note"></p>
+<div class="kv">Трафик<b id="k0"></b></div><div class="kv">Заблокировано<b id="k1"></b></div><div class="kv">Задержка<b id="k2"></b></div></div>
+</div>
+</section>
+
+<section id="arch">
+<h2>Путь одного запроса</h2>
+<div class="tabs" id="steps"><button>1. Перехват</button><button>2. Анализ</button><button>3. Решение</button><button>4. Доставка</button></div>
+<div class="card"><div class="flow" id="flow"><span>Клиент</span><i></i><span>Сенсор</span><i></i><span>Ядро</span><i></i><span>Сервис</span></div><h3 id="st"></h3><p id="sd"></p><p class="mono" id="sc" style="margin-top:14px;color:var(--c)"></p></div>
+</section>
+
+<section id="plans">
+<h2>Уровни доступа</h2>
+<div class="tabs" id="period"><button aria-pressed="true">Помесячно</button><button aria-pressed="false">За год, −20%</button></div>
+<div class="price">
+<article class="card"><h3>Sentinel</h3><p>Для команд и стартапов</p><div class="big" data-p="39900"></div><ul><li>До 10 узлов</li><li>Радар угроз</li><li>Отчёты раз в неделю</li></ul><a class="btn ghost" href="#access">Выбрать Sentinel</a></article>
+<article class="card ring"><h3>Citadel</h3><p>Флагман для продакшена</p><div class="big" data-p="149900"></div><ul><li>До 200 узлов</li><li>Защита моделей и карантин</li><li>Инженер на связи 24/7</li></ul><a class="btn mag" href="#access">Выбрать Citadel</a></article>
+<article class="card"><h3>Sovereign</h3><p>Закрытый контур</p><div class="big">По запросу</div><ul><li>Без лимита узлов</li><li>Изолированная установка</li><li>Выделенная команда</li></ul><a class="btn ghost" href="#access">Обсудить Sovereign</a></article>
+</div>
+</section>
+
+<section class="cta" id="access">
+<h2>Закройте периметр<br>до следующей атаки</h2>
+<p>Закрытый доступ открывается по приглашению.</p>
+<div class="row"><button class="btn mag" id="req">Запросить приглашение</button></div>
+<p class="mono" id="msg" role="status" style="margin-top:16px"></p>
+</section>
+<footer><div class="big">AEGIS</div><small>© 2026 AEGIS. Концепт-демонстрация.</small></footer>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+$('#mq').innerHTML+=$('#mq').innerHTML;
+$$('.card').forEach(c=>{c.insertAdjacentHTML('beforeend','<span class="g"></span>');c.onpointermove=e=>{const r=c.getBoundingClientRect();c.style.setProperty('--x',e.clientX-r.left+'px');c.style.setProperty('--y',e.clientY-r.top+'px')}});
+$$('.mag').forEach(b=>{b.onpointermove=e=>{if(e.pointerType!='mouse')return;const r=b.getBoundingClientRect();b.style.translate=`${(e.clientX-r.left-r.width/2)*.2}px ${(e.clientY-r.top-r.height/2)*.35}px`};b.onpointerleave=()=>b.style.translate=''});
+
+/* щит: сфера из точек */
+const hc=$('#hero'),h=hc.getContext('2d');let W,H,mx=0,my=0,sx=0,sy=0,seen=true;
+const N=innerWidth<780?600:1300,pts=[...Array(N)].map((_,i)=>{const y=1-2*(i+.5)/N,r=Math.sqrt(1-y*y),a=i*2.39996;return[Math.cos(a)*r,y,Math.sin(a)*r]});
+function fit(c){const d=Math.min(devicePixelRatio,2),w=c.clientWidth,h=c.clientHeight;c.width=w*d;c.height=h*d;c.getContext('2d').setTransform(d,0,0,d,0,0);return[w,h]}
+function size(){[W,H]=fit(hc)}size();
+addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+function sphere(t){
+t/=1000;sx+=(mx-sx)*.05;sy+=(my-sy)*.05;h.clearRect(0,0,W,H);
+const m=W<780,R=m?W*.4:Math.min(W*.26,H*.38),cx=(m?W*.5:W*.7)+sx*40,cy=(m?H*.29:H*.45)+sy*40-scrollY*.15;
+const g=h.createRadialGradient(cx,cy,0,cx,cy,R*1.7);g.addColorStop(0,'#3b82f640');g.addColorStop(1,'#0000');h.fillStyle=g;h.fillRect(0,0,W,H);
+const a=t*.15+sx*2,b=.35+sy*1.5;
+for(const[x,y,z]of pts){
+const X=x*Math.cos(a)+z*Math.sin(a),Z=z*Math.cos(a)-x*Math.sin(a),Y=y*Math.cos(b)-Z*Math.sin(b),D=Z*Math.cos(b)+y*Math.sin(b);
+const w=Math.pow(Math.max(0,Math.sin(y*5-t*2)),12),k=R*(1+.025*Math.sin(t*2+x*4)+w*.04)*(1+D*.12);
+h.fillStyle=`rgba(${w>.3?'0,240,255':'170,190,230'},${.12+(D+1)*.3+w*.3})`;
+h.fillRect(cx+X*k,cy+Y*k,1.2+w*1.5+D*.5,1.2+w*1.5+D*.5)}
+h.strokeStyle='#00f0ff55';
+for(let i=0;i<2;i++){h.beginPath();h.ellipse(cx,cy,R*(1.25+i*.18),R*(.34+i*.05),-.35+i*.6+sx*.3,0,7);h.stroke()}}
+
+/* ядро */
+const M=[['Штатный режим','Трафик чистый, ядро учится на норме.',35,.02,'0.4','#00f0ff'],['Атака отражается','Всплеск вредоносных запросов уходит в карантин.',82,.38,'0.7','#f59e0b'],['Режим крепости','Пропускаются только подтверждённые клиенты.',20,.11,'0.5','#3b82f6']];
+const gc=$('#graph'),q=gc.getContext('2d');let mode=0,A=Array(60).fill(35),B=Array(60).fill(2),blocked=0,lines=[];
+function setMode(i){mode=i;$$('#modes button').forEach((b,j)=>b.setAttribute('aria-pressed',i==j));$('#state').textContent=M[i][0];$('#note').textContent=M[i][1];tick()}
+function tick(){
+const[,,L,bad,lat,col]=M[mode],v=L+Math.random()*14-7;A.push(v);A.shift();B.push(v*bad+Math.random()*4);B.shift();
+const n=Math.round(v*bad*3);blocked+=n;$('#k0').textContent=(v*1.7).toFixed(1)+' Гбит/с';$('#k1').textContent=blocked.toLocaleString('ru');$('#k2').textContent=lat.replace('.',',')+' мс';
+const no=Math.random()<bad+.03;lines.unshift(`<div style="color:${no?col:'#8b93a5'}">203.0.113.${Math.random()*255|0} → edge → ${no?'БЛОК':'ПРОПУЩЕН'}</div>`);lines.length=Math.min(lines.length,5);$('#log').innerHTML=lines.join('');
+const[w,hh]=fit(gc);
+[[A,col],[B,'#e2e8f0']].forEach(([d,c],k)=>{q.beginPath();d.forEach((v,i)=>q.lineTo(i*w/59,hh-v/100*hh));q.strokeStyle=c;q.lineWidth=k?1:2;q.stroke();if(!k){q.lineTo(w,hh);q.lineTo(0,hh);q.fillStyle=c+'18';q.fill()}})}
+$$('#modes button').forEach((b,i)=>b.onclick=()=>setMode(i));
+
+/* архитектура */
+const S=[['Перехват на краю','Сенсор принимает запрос в ближайшем регионе.','eBPF hook → захват'],['Анализ поведения','Ядро сравнивает запрос с профилем нормы и ищет инъекции.','risk_score = 0.03'],['Решение','Политика пропускает, уточняет личность или изолирует.','policy: ALLOW'],['Защищённая доставка','Запрос уходит в сервис по зашифрованному каналу.','tunnel: ML-KEM']];
+let step=0,timer;
+function setStep(i){step=i;$$('#steps button').forEach((b,j)=>b.setAttribute('aria-pressed',i==j));$$('#flow span').forEach((s,j)=>s.classList.toggle('on',i==j));[$('#st').textContent,$('#sd').textContent,$('#sc').textContent]=S[i]}
+$$('#steps button').forEach((b,i)=>b.onclick=()=>{clearInterval(timer);setStep(i)});
+setStep(0);if(!calm)timer=setInterval(()=>setStep((step+1)%4),3500);
+
+function price(y){$$('#period button').forEach((b,i)=>b.setAttribute('aria-pressed',i==+y));$$('[data-p]').forEach(e=>e.innerHTML=Math.round(e.dataset.p*(y?.8:1)).toLocaleString('ru')+' ₽ <small>/ мес</small>')}
+$$('#period button').forEach((b,i)=>b.onclick=()=>price(!!i));price(false);
+$('#req').onclick=()=>$('#msg').textContent='Это демо: подключите форму, чтобы принимать заявки.';
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;io.unobserve(el);el.classList.add('in');const n=+el.dataset.n;if(!n)return;const s=performance.now(),run=t=>{const p=Math.max(0,Math.min((t-s)/1400,1));el.textContent=(n*(1-(1-p)**3)).toFixed(el.dataset.d||0).replace('.',',');if(p<1)requestAnimationFrame(run)};requestAnimationFrame(run)}),{threshold:.15});
+$$('.rv,[data-n]').forEach(e=>io.observe(e));
+
+new IntersectionObserver(e=>seen=e[0].isIntersecting).observe(hc);
+function loop(t){if(seen)sphere(t);requestAnimationFrame(loop)}
+calm?sphere(0):requestAnimationFrame(loop);
+addEventListener('resize',()=>{size();if(calm)sphere(0)});
+setMode(0);if(!calm)setInterval(tick,700);
+</script>
+</body>
+</html>
